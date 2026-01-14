@@ -1,6 +1,14 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Background location for tracking when app is minimized (Android 10+) -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <!-- Foreground service for continuous location updates on newer Android versions -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- Foreground service type for location (Android 14+) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
 
     <application
       android:name=".MainApplication"
@@ -11,6 +19,13 @@
       android:theme="@style/AppTheme"
       android:usesCleartextTraffic="${usesCleartextTraffic}"
       android:supportsRtl="true">
+      <!-- Google Maps API Key -->
+      <!-- Replace YOUR_API_KEY_HERE with your actual Google Maps API key -->
+      <!-- Get your API key from: https://console.cloud.google.com/ -->
+      <!-- Make sure to enable "Maps SDK for Android" in Google Cloud Console -->
+      <meta-data
+        android:name="com.google.android.geo.API_KEY"
+        android:value="AIzaSyBv6Ti3tTDxmumh_GOFEtxBYRgGDWzZGz0"/>
       <activity
         android:name=".MainActivity"
         android:label="@string/app_name"
@@ -23,5 +38,12 @@
             <category android:name="android.intent.category.LAUNCHER" />
         </intent-filter>
       </activity>
+      
+      <!-- Foreground service for background location tracking -->
+      <service
+        android:name=".LocationForegroundService"
+        android:enabled="true"
+        android:exported="false"
+        android:foregroundServiceType="location" />
     </application>
 </manifest>

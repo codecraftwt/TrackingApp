@@ -10,11 +10,16 @@ buildscript {
     repositories {
         google()
         mavenCentral()
+        // Repository for react-native-background-geolocation (local libs)
+        maven {
+            url "${projectDir}/../node_modules/react-native-background-geolocation/android/libs"
+        }
     }
     dependencies {
         classpath("com.android.tools.build:gradle")
         classpath("com.facebook.react:react-native-gradle-plugin")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin")
+        classpath 'com.google.gms:google-services:4.4.4'
     }
 }
 

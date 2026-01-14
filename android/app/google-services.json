@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "229842907490",
+    "project_id": "trackingapp-6777a",
+    "storage_bucket": "trackingapp-6777a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:229842907490:android:baf692dbb2996d755a3c3b",
+        "android_client_info": {
+          "package_name": "com.live_tracking_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAbwS4KalQuAtgzBJHlog5bK5I0o1mhb74"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
